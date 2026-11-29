@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- Task rail: no logo unless you configure one, so the tasks start at the top and
+  Compose sits level with the column headers. Roundcube's stock logo and its
+  transparent placeholder (`program/resources/blank.gif` as `skin_logo`) count as
+  no logo; any other `skin_logo`, or a `logo.svg` in Aurora's `images/`, still
+  shows.
+
 ## 1.0.3
 
 - Licence: CC BY-SA 4.0 instead of 3.0, which Elastic's CC BY-SA 3.0 allows for

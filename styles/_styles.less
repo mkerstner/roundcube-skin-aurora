@@ -206,6 +206,15 @@ html.dark-mode {
         background-image: var(--aurora-rail-bg);
     }
 
+    // No logo, no logo header: the tasks start at the top, with Compose level
+    // with the column headers. "No logo" is Roundcube's stock logo (Aurora ships
+    // none, so it comes from Elastic) or Roundcube's transparent placeholder set
+    // as skin_logo. Any other skin_logo, or a logo.svg in Aurora's images/,
+    // keeps the header.
+    #layout-menu .popover-header:has(#logo[src*="skins/elastic/images/logo.svg"], #logo[src*="program/resources/blank.gif"]) {
+        display: none;
+    }
+
     // Elastic pins the bottom group (theme, about, logout) with a solid fill so
     // scrolled items pass beneath it; matching the gradient's END stop avoids a
     // visible band where it sits.

@@ -45,6 +45,11 @@ There is nothing to build and no database change. Users choose Aurora under
 *Settings → Preferences → User Interface*. If your configuration restricts
 `skins_allowed`, add `'aurora'` to the list.
 
+Aurora shows no logo in the task rail, so the tasks start at the top. To show
+yours there, set `skin_logo` in `config/config.inc.php`, or put a `logo.svg` into
+`skins/aurora/images/`. A `skin_logo` of `program/resources/blank.gif`, the usual
+way to hide the logo, counts as no logo.
+
 Compatibility
 -------------
 
@@ -158,6 +163,7 @@ what differs; everything not mentioned is Elastic, unchanged.
 | | Elastic | Aurora |
 |---|---|---|
 | Phone task menu | hidden drawer behind a hamburger | persistent bottom tab bar |
+| Task rail logo | Roundcube logo above the tasks | none unless you configure one, so the tasks start at the top, Compose level with the column headers |
 | Empty content pane | Roundcube logo watermark | empty pane |
 | Login page | logo and fields directly on the page | raised card on the canvas, centred, with the wash behind it |
 | Selected list row | background tint; pale focus bar only while the list has focus | accent gutter that persists when focus moves to the preview pane |
