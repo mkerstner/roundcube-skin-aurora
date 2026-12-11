@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0
+
+- Login page: no logo unless you configure one, as in the task rail since 1.1.0.
+  The card stays centred.
+- Built against Elastic from Roundcube 1.7.7: the raw Sieve script editor gets
+  Elastic's dark-mode syntax colours and a visible cursor, with comments in
+  Aurora's violet hint colour. The stylesheet still fits every 1.7.x release.
+- Package: 115 KB smaller. Only FontAwesome's WOFF2 fonts are shipped, the format
+  every current browser loads.
+
 ## 1.1.0
 
 - Task rail: no logo unless you configure one, so the tasks start at the top and

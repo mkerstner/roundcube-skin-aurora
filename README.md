@@ -45,17 +45,18 @@ There is nothing to build and no database change. Users choose Aurora under
 *Settings → Preferences → User Interface*. If your configuration restricts
 `skins_allowed`, add `'aurora'` to the list.
 
-Aurora shows no logo in the task rail, so the tasks start at the top. To show
-yours there, set `skin_logo` in `config/config.inc.php`, or put a `logo.svg` into
-`skins/aurora/images/`. A `skin_logo` of `program/resources/blank.gif`, the usual
+Aurora shows no logo in the task rail or on the login page, so the tasks start at
+the top and the login card stands on its own. To show yours, set `skin_logo` in
+`config/config.inc.php`, or put a `logo.svg` into `skins/aurora/images/`. A `skin_logo` of `program/resources/blank.gif`, the usual
 way to hide the logo, counts as no logo.
 
 Compatibility
 -------------
 
-Aurora 1.0 is built against Elastic from Roundcube 1.7 and tested on 1.7.5.
-Elastic's styles and templates are the same across all 1.7.x releases, so the
-compiled stylesheet fits each of them.
+Aurora is built against Elastic from Roundcube 1.7.7. Elastic's templates are the
+same across all 1.7.x releases, and its styles changed only in 1.7.6, which added
+dark-mode colours for the raw Sieve script editor, so the compiled stylesheet fits
+every 1.7.x release.
 
 Templates, `ui.js` and Bootstrap come from your installed Elastic, so fixes to
 those arrive with Roundcube itself. Aurora's stylesheet is different: it
@@ -165,7 +166,7 @@ what differs; everything not mentioned is Elastic, unchanged.
 | Phone task menu | hidden drawer behind a hamburger | persistent bottom tab bar |
 | Task rail logo | Roundcube logo above the tasks | none unless you configure one, so the tasks start at the top, Compose level with the column headers |
 | Empty content pane | Roundcube logo watermark | empty pane |
-| Login page | logo and fields directly on the page | raised card on the canvas, centred, with the wash behind it |
+| Login page | logo and fields directly on the page | raised card on the canvas, centred, with the wash behind it; no logo unless you configure one |
 | Selected list row | background tint; pale focus bar only while the list has focus | accent gutter that persists when focus moves to the preview pane |
 | Unread indicator | inherits the row's text colour | spark-teal dot (flagged and deleted rows keep Elastic's treatment) |
 | Density | fixed | comfortable default + opt-in compact mode |
@@ -360,7 +361,9 @@ from Elastic at runtime via Roundcube's skin-path fallback.
 
 `fonts/` and `images/` must be copied into the child skin because Elastic's
 `@font-face url("../fonts/…")` and `data-uri("../images/…")` resolve relative
-to the compiling skin's directory. Only the FontAwesome fonts are shipped.
+to the compiling skin's directory. Only FontAwesome's WOFF2 fonts are shipped:
+Elastic's `@font-face` rules still list a WOFF fallback, but every browser that
+reads WOFF2 takes it first and never asks for the WOFF file.
 Elastic's `@font-face` rules for Roboto stay in the compiled CSS, but Aurora uses
 the system font stack everywhere, including the HTML editor, so nothing asks for
 those files.
@@ -401,7 +404,8 @@ Releases contain the compiled files, so installing Aurora needs no build.
 
 To change the skin, work in a Roundcube checkout with this repository cloned to
 `skins/aurora`: the build compiles Elastic's LESS sources from the folder next
-to it.
+to it. Use the newest Roundcube 1.7.x release: an older Elastic leaves out its
+newer fixes, and the stylesheet carries whatever Elastic it was built from.
 
 ```sh
 cd skins/aurora

@@ -404,6 +404,17 @@ button.btn,
         margin-top: auto;
         margin-bottom: var(--aurora-space-6);
     }
+
+    // No logo, as in the task rail: Roundcube's stock logo or its transparent
+    // placeholder. The form then takes the auto margin that centres the card.
+    #logo[src*="skins/elastic/images/logo.svg"],
+    #logo[src*="program/resources/blank.gif"] {
+        display: none;
+
+        & + #login-form {
+            margin-top: auto;
+        }
+    }
 }
 
 #login-form {

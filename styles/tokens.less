@@ -196,6 +196,17 @@
 // against its track. The dark control-boundary grey is quieter and clearer.
 @color-dark-scrollbar-thumb:    @color-dark-input-border;     // 3.38 vs the track, 4.74 vs the canvas
 
+// Dark syntax colours of the raw Sieve script editor, added in Elastic 1.7.6.
+// Repeated here so the contrast audit can check them on any 1.7.x checkout, and
+// so comments leave Elastic's green-grey (#a0acb1) for the violet hint colour.
+@color-dark-code-keyword:       #c792ea;
+@color-dark-code-atom:          #82aaff;
+@color-dark-code-number:        #f78c6c;
+@color-dark-code-operator:      #89ddff;
+@color-dark-code-string:        #c3e88d;
+@color-dark-code-string-2:      #ffcb6b;
+@color-dark-code-comment:       @color-dark-hint;
+
 // ---------------------------------------------------------------------------
 // Accessibility — WCAG 2.2 AA contrast fixes (verified with a contrast script;
 // see also styles/_a11y.less for forced-colors + focus handling)

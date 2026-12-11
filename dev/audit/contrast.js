@@ -65,6 +65,11 @@ const X = {
     dinputFocus: '@color-dark-input-border-focus', dcheckbox: '@color-dark-checkbox-checked', dnotice: '@color-dark-message-information',
     drailTop: '@color-aurora-dark-rail-top', drailEnd: '@color-aurora-dark-rail-end',
     dthumb: '@color-dark-scrollbar-thumb', dtrack: '@color-dark-scrollbar-track',
+    // raw Sieve script editor (CodeMirror), dark syntax colours from Elastic 1.7.6
+    dinput: '@color-dark-input', dinputBg: '@color-dark-input-background',
+    dcKeyword: '@color-dark-code-keyword', dcAtom: '@color-dark-code-atom', dcNumber: '@color-dark-code-number',
+    dcOperator: '@color-dark-code-operator', dcString: '@color-dark-code-string', dcString2: '@color-dark-code-string-2',
+    dcComment: '@color-dark-code-comment',
     dwashIndigo: 'fade(@color-main, 22%)', dwashTeal: 'fade(@color-aurora-spark-vivid, 10%)',
     dtInfo: '@color-aurora-dark-toast-info', dtSuccess: '@color-aurora-dark-toast-success', dtWarning: '@color-aurora-dark-toast-warning', dtError: '@color-aurora-dark-toast-error',
     diInfo: '@color-aurora-dark-toast-info-icon', diSuccess: '@color-aurora-dark-toast-success-icon', diWarning: '@color-aurora-dark-toast-warning-icon', diError: '@color-aurora-dark-toast-error-icon',
@@ -129,6 +134,10 @@ const GROUPS = {
         ['login footer on the card', 'dhint', 'dsurface', 'text'],
         ['phone compose field label', 'dhint', 'dsurface', 'text'], ['phone compose focus line', 'accentLight', 'dsurface', 'ui'],
         ['scrollbar thumb vs track', 'dthumb', 'dtrack', 'ui'], ['scrollbar thumb vs canvas', 'dthumb', 'dcanvas', 'ui'],
+        ['Sieve editor: keyword', 'dcKeyword', 'dinputBg', 'text'], ['Sieve editor: atom', 'dcAtom', 'dinputBg', 'text'],
+        ['Sieve editor: number', 'dcNumber', 'dinputBg', 'text'], ['Sieve editor: operator', 'dcOperator', 'dinputBg', 'text'],
+        ['Sieve editor: string', 'dcString', 'dinputBg', 'text'], ['Sieve editor: string-2', 'dcString2', 'dinputBg', 'text'],
+        ['Sieve editor: comment', 'dcComment', 'dinputBg', 'text'], ['Sieve editor: cursor', 'dinput', 'dinputBg', 'ui'],
     ],
     'Status toasts (dark)': [
         ['information text', 'dfont', 'dtInfo', 'text'], ['information icon', 'diInfo', 'dtInfo', 'ui'],
